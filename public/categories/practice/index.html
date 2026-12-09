@@ -103,6 +103,29 @@
 	
 	<header class="list__header">
 		<h2 class="list__title post__title">
+			<a href="/blog/security/new_type_rust/" rel="bookmark">
+			Newtype Pattern in Rust
+			</a>
+		</h2>
+		<p class="list__lead post__lead">How to manage sensitive data natively by using Rust, Node.js</p>
+		<div class="list__meta meta">
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2026-05-09T07:17:20&#43;02:00">May 09, 2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/practice/" rel="category">Practice</a>, <a class="meta__link" href="/categories/security/" rel="category">Security</a>, <a class="meta__link" href="/categories/pattern/" rel="category">Pattern</a>
+	</span>
+</div></div>
+	</header>
+	<div class="content list__excerpt post__content clearfix">
+		<p>Rust&rsquo;s Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.</p>
+<p>This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.</p>
+<p>By giving familiar types a new identity, Newtype makes Rust code safer, more expressive, and easier to maintain.</p>
+	</div>
+	<div class="list__footer clearfix">
+		<a class="list__footer-readmore btn" href="/blog/security/new_type_rust/">Read more…</a>
+	</div>
+</article><article class="list__item post">
+	
+	<header class="list__header">
+		<h2 class="list__title post__title">
 			<a href="/blog/security/pii_native/" rel="bookmark">
 			Manage PII via Rust, Node.js natively
 			</a>
@@ -181,6 +204,7 @@
 	<h4 class="widget__title">Recent Posts</h4>
 	<div class="widget__content">
 		<ul class="widget__list">
+			<li class="widget__item"><a class="widget__link" href="/blog/security/new_type_rust/">Newtype Pattern in Rust</a></li>
 			<li class="widget__item"><a class="widget__link" href="/blog/security/pii_native/">Manage PII via Rust, Node.js natively</a></li>
 			<li class="widget__item"><a class="widget__link" href="/blog/theory/2016/btw_opts/">Bitwise Operations - practical explanation</a></li>
 			<li class="widget__item"><a class="widget__link" href="/blog/research/xmpp/">XMPP Messaging - first experience</a></li>
@@ -191,6 +215,8 @@
 	<h4 class="widget__title">Categories</h4>
 	<div class="widget__content">
 		<ul class="widget__list">
+			<li class="widget__item">
+				<a class="widget__link" href="/categories/pattern/">Pattern</a></li>
 			<li class="widget__item">
 				<a class="widget__link" href="/categories/practice/">Practice</a></li>
 			<li class="widget__item">
@@ -203,20 +229,21 @@
 <div class="widget-taglist widget">
     <h4 class="widget__title">Tags</h4>
     <div class="widget__content">
-            <a class="widget-taglist__link widget__link btn" href="/tags/c/" title="C#">C#</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/chat/" title="Chat">Chat</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/js/" title="Js">Js</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/message/" title="Message">Message</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/node.js/" title="Node.js">Node.js</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/pii/" title="Pii">Pii</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/protocol/" title="Protocol">Protocol</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/rust/" title="Rust">Rust</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/stanza/" title="Stanza">Stanza</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/strophe.js/" title="Strophe.js">Strophe.js</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/ts/" title="Ts">Ts</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/web-chat/" title="Web-Chat">Web-Chat</a>
-            <a class="widget-taglist__link widget__link btn" href="/tags/xmpp/" title="Xmpp">Xmpp</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/c/" title="C#">C# (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/chat/" title="Chat">Chat (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/js/" title="Js">Js (2)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/message/" title="Message">Message (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/node.js/" title="Node.js">Node.js (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/pattern/" title="Pattern">Pattern (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/pii/" title="Pii">Pii (2)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/protocol/" title="Protocol">Protocol (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/rust/" title="Rust">Rust (2)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security (2)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/stanza/" title="Stanza">Stanza (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/strophe.js/" title="Strophe.js">Strophe.js (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/ts/" title="Ts">Ts (2)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/web-chat/" title="Web-Chat">Web-Chat (1)</a>
+            <a class="widget-taglist__link widget__link btn" href="/tags/xmpp/" title="Xmpp">Xmpp (1)</a>
     </div>
 </div>
 </aside>

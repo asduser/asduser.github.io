@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newtype Pattern in Rust - Another Software Developer</title>
+<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script><meta name="description" content="How to manage sensitive data natively by using Rust, Node.js">
+    <meta property="og:url" content="http://localhost:1313/blog/security/new_type_rust/">
+	<meta property="og:site_name" content="Another Software Developer">
+	<meta property="og:title" content="Newtype Pattern in Rust">
+	<meta property="og:description" content="How to manage sensitive data natively by using Rust, Node.js">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-05-09T07:17:20+02:00">
+		<meta property="article:modified_time" content="2026-05-09T07:17:20+02:00">
+		<meta property="article:tag" content="Pii">
+		<meta property="article:tag" content="Security">
+		<meta property="article:tag" content="Rust">
+		<meta property="article:tag" content="Pattern">
+
+    
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Newtype Pattern in Rust">
+	<meta name="twitter:description" content="How to manage sensitive data natively by using Rust, Node.js">
+
+
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700"><link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/v2-styles.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+    
+
+</head>
+<body class="body">
+	<div class="container container--outer">
+		<header class="header">
+	<div class="container header__container">
+		
+	<div class="logo">
+		<a class="logo__link" href="/" title="Another Software Developer" rel="home">
+			<div class="logo__item logo__text">
+					<div class="logo__title">Another Software Developer</div>
+					<div class="logo__tagline">Network programming, performance, security</div>
+				</div>
+		</a>
+	</div>
+		
+<nav class="menu">
+  <button class="menu__btn" aria-label="Menu" aria-expanded="false">
+    <span class="menu__btn-line"></span>
+    <span class="menu__btn-line"></span>
+    <span class="menu__btn-line"></span>
+  </button>
+
+  <div class="menu__overlay"></div>
+
+  <ul class="menu__list desktop-menu">
+      <li class="menu__item menu__item--active">
+        <a class="menu__link" href="/blog/" aria-current="page">Blog</a>
+        
+      </li>
+      <li class="menu__item">
+        <a class="menu__link" href="/publications/">Publications</a>
+        
+      </li>
+      <li class="menu__item">
+        <a class="menu__link" href="/about/">About</a>
+        
+      </li>
+  </ul>
+
+  <div class="menu__drawer">
+    <div class="menu__drawer-header">
+      <span class="menu__drawer-title">Menu</span>
+      <button class="menu__close" aria-label="Close menu">
+        <span class="menu__close-icon">×</span>
+      </button>
+    </div>
+    <ul class="menu__list mobile-menu">
+      <li class="menu__item menu__item--active">
+        <a class="menu__link" href="/blog/" aria-current="page">Blog</a>
+        
+      </li>
+      <li class="menu__item">
+        <a class="menu__link" href="/publications/">Publications</a>
+        
+      </li>
+      <li class="menu__item">
+        <a class="menu__link" href="/about/">About</a>
+        
+      </li>
+    </ul>
+  </div>
+</nav>
+
+	</div>
+</header>
+		<div class="wrapper flex">
+			<div class="primary">
+			
+<main class="main" role="main">
+	<article class="post">
+		<header class="post__header">
+			<h1 class="post__title">Newtype Pattern in Rust</h1>
+			<div style="text-align: right; margin-top: 20px;">
+				<svg class="meta__icon reading-time__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg>Estimated reading time: 3 minutes
+			</div>
+			<p class="post__lead">How to manage sensitive data natively by using Rust, Node.js</p>
+			<div class="post__meta meta">
+<div class="meta__item-datetime meta__item">
+	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2026-05-09T07:17:20&#43;02:00">May 09, 2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/practice/" rel="category">Practice</a>, <a class="meta__link" href="/categories/security/" rel="category">Security</a>, <a class="meta__link" href="/categories/pattern/" rel="category">Pattern</a>
+	</span>
+</div></div>
+		</header>
+		
+<div class="post__toc toc">
+	<div class="toc__title">Page content</div>
+	<div class="toc__menu">
+		<nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#prevents-argument-swapping--confused-deputy-bugs">Prevents Argument Swapping / Confused Deputy Bugs</a></li>
+        <li><a href="#distinguishing-plaintext-passwords-from-password-hashes">Distinguishing Plaintext Passwords from Password Hashes</a></li>
+        <li><a href="#centralizes-validation--sanitization">Centralizes Validation &amp; Sanitization</a></li>
+        <li><a href="#controls-serialization-logging-and-debug-leaks">Controls Serialization, Logging, and Debug Leaks</a></li>
+        <li><a href="#enforces-taint--trust-boundaries">Enforces Taint / Trust Boundaries</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+	</div>
+</div><div class="content post__content clearfix">
+			<p>Rust&rsquo;s Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.</p>
+<p>This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.</p>
+<p>By giving familiar types a new identity, Newtype makes Rust code safer, more expressive, and easier to maintain.</p>
+<p>Here are the cases where usage of a Newtype Pattern is the best choise.</p>
+<h3 id="prevents-argument-swapping--confused-deputy-bugs">
+  <a class="heading-anchor" href="#prevents-argument-swapping--confused-deputy-bugs">Prevents Argument Swapping / Confused Deputy Bugs</a>
+</h3>
+<p>When multiple parameters share the same type <code>(String, u64, Vec&lt;u8&gt;)</code>, callers can easily pass them in the <strong>wrong</strong> order (e.g., <code>sql_query</code> vs. <code>user_input</code>, or <code>raw_password</code> vs. <code>hashed_password</code> etc.). Distinct newtypes force the compiler to catch swapped arguments at compile time.</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">struct</span> GroupId(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">struct</span> UserName(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">grant_access</span>(user_name: <span style="color:#fe8019">&amp;</span>UserName, group_id: <span style="color:#fe8019">&amp;</span>GroupId) {
+</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;Access granted for user: </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">, for group: </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, user_name.<span style="color:#d3869b">0</span>, group_id.<span style="color:#d3869b">0</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#928374;font-style:italic">// Usage
+</span></span></span><span style="display:flex;"><span><span style="color:#fe8019">let</span> user_name <span style="color:#fe8019">=</span> UserName(<span style="color:#b8bb26">&#34;Jack&#34;</span>.to_string());
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">let</span> group_id <span style="color:#fe8019">=</span> GroupId(<span style="color:#b8bb26">&#34;Rust&#34;</span>.to_string());
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#928374;font-style:italic">// Arguments are typed now.
+</span></span></span><span style="display:flex;"><span>grant_access(<span style="color:#fe8019">&amp;</span>user_name, <span style="color:#fe8019">&amp;</span>group_id);
+</span></span></code></pre></div><h3 id="distinguishing-plaintext-passwords-from-password-hashes">
+  <a class="heading-anchor" href="#distinguishing-plaintext-passwords-from-password-hashes">Distinguishing Plaintext Passwords from Password Hashes</a>
+</h3>
+<p>Passing a plaintext password where a password hash is expected (<em>or storing a plaintext string in a field meant for a hash</em>) is a classic auth bug. Separate newtypes stop mix-ups at compile time.</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">struct</span> PlaintextPassword(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">struct</span> PasswordHash(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">impl</span> PlaintextPassword {
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">into_hash</span>(<span style="color:#fabd2f">self</span>) -&gt; PasswordHash {
+</span></span><span style="display:flex;"><span>        PasswordHash(<span style="color:#fabd2f">format!</span>(<span style="color:#b8bb26">&#34;hashed:</span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, <span style="color:#fabd2f">self</span>.<span style="color:#d3869b">0</span>)) <span style="color:#928374;font-style:italic">// replace with Argon2/bcrypt in real code
+</span></span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">matches</span>(<span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>, hash: <span style="color:#fe8019">&amp;</span>PasswordHash) -&gt; <span style="color:#fabd2f">bool</span> {
+</span></span><span style="display:flex;"><span>        hash.<span style="color:#d3869b">0</span> <span style="color:#fe8019">==</span> <span style="color:#fabd2f">format!</span>(<span style="color:#b8bb26">&#34;hashed:</span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, <span style="color:#fabd2f">self</span>.<span style="color:#d3869b">0</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">struct</span> User {
+</span></span><span style="display:flex;"><span>    password_hash: PasswordHash,
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">register</span>(raw: PlaintextPassword) -&gt; User {
+</span></span><span style="display:flex;"><span>    User {
+</span></span><span style="display:flex;"><span>        password_hash: raw.into_hash(),
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">login</span>(user: <span style="color:#fe8019">&amp;</span>User, attempt: <span style="color:#fe8019">&amp;</span>PlaintextPassword) -&gt; <span style="color:#fabd2f">bool</span> {
+</span></span><span style="display:flex;"><span>    attempt.matches(<span style="color:#fe8019">&amp;</span>user.password_hash)
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">main</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">let</span> user <span style="color:#fe8019">=</span> register(PlaintextPassword(<span style="color:#b8bb26">&#34;s3cr3t!&#34;</span>.into()));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;valid:   </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, login(<span style="color:#fe8019">&amp;</span>user, <span style="color:#fe8019">&amp;</span>PlaintextPassword(<span style="color:#b8bb26">&#34;s3cr3t!&#34;</span>.into())));
+</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;invalid: </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, login(<span style="color:#fe8019">&amp;</span>user, <span style="color:#fe8019">&amp;</span>PlaintextPassword(<span style="color:#b8bb26">&#34;nope&#34;</span>.into())));
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Compile errors if swapped or passed a raw String:
+</span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// User { password_hash: PlaintextPassword(&#34;raw&#34;.into()) }; // expected PasswordHash
+</span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// login(&amp;user, &amp;user.password_hash);                       // expected &amp;PlaintextPassword
+</span></span></span></code></pre></div><h3 id="centralizes-validation--sanitization">
+  <a class="heading-anchor" href="#centralizes-validation--sanitization">Centralizes Validation &amp; Sanitization</a>
+</h3>
+<p>If the inner field is private (<code>struct Email(String)</code>; in its own module), a <code>UserName</code> or <code>Email</code> can only be constructed via a validated constructor <code>(Email::parse(...))</code>. Downstream functions can trust invariants <strong>without</strong> repeating ad-hoc checks.</p>
+<h3 id="controls-serialization-logging-and-debug-leaks">
+  <a class="heading-anchor" href="#controls-serialization-logging-and-debug-leaks">Controls Serialization, Logging, and Debug Leaks</a>
+</h3>
+<p>A raw String might accidentally be printed in logs, serialized into an API response, or formatted with {:?}. A newtype lets you implement a redacted Debug or Display (e.g., showing <em><strong>REDACTED</strong></em> for secrets or tokens).</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">use</span> std::fmt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">struct</span> ApiSecret(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">impl</span> fmt::Debug <span style="color:#fe8019">for</span> ApiSecret {
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">fmt</span>(<span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>, f: <span style="color:#fe8019">&amp;</span>mut fmt::Formatter<span style="color:#fe8019">&lt;</span><span style="color:#fabd2f">&#39;_</span><span style="color:#fe8019">&gt;</span>) -&gt; fmt::<span style="color:#fabd2f">Result</span> {
+</span></span><span style="display:flex;"><span>        f.write_str(<span style="color:#b8bb26">&#34;ApiSecret([REDACTED])&#34;</span>)
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">connect_service</span>(endpoint: <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">str</span>, secret: <span style="color:#fe8019">&amp;</span>ApiSecret) {
+</span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Safe to log {:?} without leaking the secret value
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;Connecting to </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26"> with </span><span style="color:#b8bb26">{:?}</span><span style="color:#b8bb26">&#34;</span>, endpoint, secret);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="enforces-taint--trust-boundaries">
+  <a class="heading-anchor" href="#enforces-taint--trust-boundaries">Enforces Taint / Trust Boundaries</a>
+</h3>
+<p>You can distinguish untrusted/raw input from sanitized/verified data at the type level (e.g., RawHtml vs. SanitizedHtml, or UnverifiedToken vs. VerifiedSessionId).</p>
+<p>Have fun!</p>
+		</div>
+		<footer class="post__footer">
+			
+<div class="post__tags tags clearfix">
+	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M4 0h8s2 0 4 2l15 15s2 2 0 4L21 31s-2 2-4 0L2 16s-2-2-2-4V3s0-3 4-3m3 10a3 3 0 0 0 0-6 3 3 0 0 0 0 6"/></svg>
+	<ul class="tags__list">
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/pii/" rel="tag">pii</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/security/" rel="tag">security</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/rust/" rel="tag">rust</a>
+		</li>
+		<li class="tags__item">
+			<a class="tags__link btn" href="/tags/pattern/" rel="tag">pattern</a>
+		</li>
+	</ul>
+</div>
+		</footer>
+	</article>
+</main>
+
+
+<nav class="pager flex">
+	<div class="pager__item pager__item--prev">
+		<a class="pager__link" href="/blog/security/pii_native/" rel="prev">
+			<span class="pager__subtitle">«&thinsp;Previous</span>
+			<p class="pager__title">Manage PII via Rust, Node.js natively</p>
+		</a>
+	</div>
+</nav>
+
+
+			</div>
+			
+			
+  			
+			
+		</div>
+		<footer class="footer">
+	<div class="container footer__container flex">
+		
+		<div class="footer__copyright">
+			&copy; 2026 Another Software Developer.
+			
+			<span id="p-load-time"></span>
+		</div>
+	</div>
+</footer>
+
+<script>
+	window.onload = () => {
+    const loadTime = (window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart) / 1000;
+    document.getElementById("p-load-time").innerText = `Load time: ${loadTime.toFixed(3)} seconds`;
+  }
+</script>
+	</div>
+	<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+	<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+		<path d="M12 5l-7 7h4.5v7h5v-7H19z" fill="currentColor"/>
+	</svg>
+</button>
+<script>
+(function () {
+	var btn = document.getElementById('back-to-top');
+	window.addEventListener('scroll', function () {
+		btn.classList.toggle('back-to-top--visible', window.scrollY > 300);
+	}, { passive: true });
+	btn.addEventListener('click', function () {
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	});
+})();
+</script>
+
+<script async defer src="/js/menu.js"></script>
+
+</body>
+</html>

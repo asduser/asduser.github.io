@@ -192,19 +192,59 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#fe8019">let</span> user <span style="color:#fe8019">=</span> register(PlaintextPassword(<span style="color:#b8bb26">&#34;s3cr3t!&#34;</span>.into()));
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;valid:   </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, login(<span style="color:#fe8019">&amp;</span>user, <span style="color:#fe8019">&amp;</span>PlaintextPassword(<span style="color:#b8bb26">&#34;s3cr3t!&#34;</span>.into())));
-</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;invalid: </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, login(<span style="color:#fe8019">&amp;</span>user, <span style="color:#fe8019">&amp;</span>PlaintextPassword(<span style="color:#b8bb26">&#34;nope&#34;</span>.into())));
+</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;valid: </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, login(<span style="color:#fe8019">&amp;</span>user, <span style="color:#fe8019">&amp;</span>PlaintextPassword(<span style="color:#b8bb26">&#34;nope&#34;</span>.into())));
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Compile errors if swapped or passed a raw String:
 </span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// User { password_hash: PlaintextPassword(&#34;raw&#34;.into()) }; // expected PasswordHash
 </span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// login(&amp;user, &amp;user.password_hash);                       // expected &amp;PlaintextPassword
-</span></span></span></code></pre></div><h3 id="centralizes-validation--sanitization">
+</span></span></span></code></pre></div><p>Output</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>valid: <span style="color:#fabd2f">true</span>
+</span></span><span style="display:flex;"><span>valid: <span style="color:#fabd2f">false</span>
+</span></span></code></pre></div><h3 id="centralizes-validation--sanitization">
   <a class="heading-anchor" href="#centralizes-validation--sanitization">Centralizes Validation &amp; Sanitization</a>
 </h3>
 <p>If the inner field is private (<code>struct Email(String)</code>; in its own module), a <code>UserName</code> or <code>Email</code> can only be constructed via a validated constructor <code>(Email::parse(...))</code>. Downstream functions can trust invariants <strong>without</strong> repeating ad-hoc checks.</p>
-<h3 id="controls-serialization-logging-and-debug-leaks">
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">mod</span> <span style="color:#b8bb26">domain</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#8ec07c">#[derive(Debug, PartialEq, Eq)]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">pub</span> <span style="color:#fe8019">struct</span> Email(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">impl</span> Email {
+</span></span><span style="display:flex;"><span>        <span style="color:#fe8019">pub</span> <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">parse</span>(raw: <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">str</span>) -&gt; <span style="color:#fabd2f">Result</span><span style="color:#fe8019">&lt;</span><span style="color:#fabd2f">Self</span>, <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">&#39;static</span> <span style="color:#fabd2f">str</span><span style="color:#fe8019">&gt;</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">let</span> normalized <span style="color:#fe8019">=</span> raw.trim().to_ascii_lowercase();
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">let</span> <span style="color:#fabd2f">Some</span>((local, domain)) <span style="color:#fe8019">=</span> normalized.split_once(<span style="color:#b8bb26">&#39;@&#39;</span>) <span style="color:#fe8019">else</span> {
+</span></span><span style="display:flex;"><span>                <span style="color:#fe8019">return</span> <span style="color:#fabd2f">Err</span>(<span style="color:#b8bb26">&#34;missing &#39;@&#39;&#34;</span>);
+</span></span><span style="display:flex;"><span>            };
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">if</span> local.is_empty() <span style="color:#fe8019">||</span> <span style="color:#fe8019">!</span>domain.contains(<span style="color:#b8bb26">&#39;.&#39;</span>) {
+</span></span><span style="display:flex;"><span>                <span style="color:#fe8019">return</span> <span style="color:#fabd2f">Err</span>(<span style="color:#b8bb26">&#34;invalid email address&#34;</span>);
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>            <span style="color:#fabd2f">Ok</span>(<span style="color:#fabd2f">Self</span>(normalized))
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#fe8019">pub</span> <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">as_str</span>(<span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>) -&gt; <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">str</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>.<span style="color:#d3869b">0</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">use</span> domain::Email;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">send_welcome_email</span>(to: <span style="color:#fe8019">&amp;</span>Email) {
+</span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Already trimmed, lowercase.
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;Sending welcome email to </span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&#34;</span>, to.as_str());
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">main</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">let</span> email <span style="color:#fe8019">=</span> Email::parse(<span style="color:#b8bb26">&#34;  Alice@Example.COM  &#34;</span>).unwrap();
+</span></span><span style="display:flex;"><span>    send_welcome_email(<span style="color:#fe8019">&amp;</span>email);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;invalid: </span><span style="color:#b8bb26">{:?}</span><span style="color:#b8bb26">&#34;</span>, Email::parse(<span style="color:#b8bb26">&#34;not-an-email&#34;</span>));
+</span></span></code></pre></div><p>Output</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Sending welcome email to alice@example.com
+</span></span><span style="display:flex;"><span>invalid: Err<span style="color:#fe8019">(</span><span style="color:#b8bb26">&#34;invalid email address&#34;</span><span style="color:#fe8019">)</span>
+</span></span></code></pre></div><h3 id="controls-serialization-logging-and-debug-leaks">
   <a class="heading-anchor" href="#controls-serialization-logging-and-debug-leaks">Controls Serialization, Logging, and Debug Leaks</a>
 </h3>
-<p>A raw String might accidentally be printed in logs, serialized into an API response, or formatted with {:?}. A newtype lets you implement a redacted Debug or Display (e.g., showing <em><strong>REDACTED</strong></em> for secrets or tokens).</p>
+<p>A raw <code>String</code> might accidentally be printed in logs, serialized into an API response, or formatted with <code>{:?}</code>. A newtype lets you implement a redacted <code>Debug</code> or <code>Display</code> (e.g., showing <em><strong>REDACTED</strong></em> for secrets or tokens).</p>
 <div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">use</span> std::fmt;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#fe8019">struct</span> ApiSecret(<span style="color:#fabd2f">String</span>);

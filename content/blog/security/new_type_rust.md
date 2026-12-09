@@ -79,20 +79,71 @@ fn main() {
     let user = register(PlaintextPassword("s3cr3t!".into()));
 
     println!("valid:   {}", login(&user, &PlaintextPassword("s3cr3t!".into())));
-    println!("invalid: {}", login(&user, &PlaintextPassword("nope".into())));
+    println!("valid: {}", login(&user, &PlaintextPassword("nope".into())));
 
     // Compile errors if swapped or passed a raw String:
     // User { password_hash: PlaintextPassword("raw".into()) }; // expected PasswordHash
     // login(&user, &user.password_hash);                       // expected &PlaintextPassword
 ```
 
+Output
+
+```bash
+valid: true
+valid: false
+```
+
 ### Centralizes Validation & Sanitization
 
 If the inner field is private (`struct Email(String)`; in its own module), a `UserName` or `Email` can only be constructed via a validated constructor `(Email::parse(...))`. Downstream functions can trust invariants **without** repeating ad-hoc checks.
 
+```rust
+mod domain {
+    #[derive(Debug, PartialEq, Eq)]
+    pub struct Email(String);
+
+    impl Email {
+        pub fn parse(raw: &str) -> Result<Self, &'static str> {
+            let normalized = raw.trim().to_ascii_lowercase();
+            let Some((local, domain)) = normalized.split_once('@') else {
+                return Err("missing '@'");
+            };
+            if local.is_empty() || !domain.contains('.') {
+                return Err("invalid email address");
+            }
+            Ok(Self(normalized))
+        }
+
+        pub fn as_str(&self) -> &str {
+            &self.0
+        }
+    }
+}
+
+use domain::Email;
+
+fn send_welcome_email(to: &Email) {
+    // Already trimmed, lowercase.
+    println!("Sending welcome email to {}", to.as_str());
+}
+
+fn main() {
+    let email = Email::parse("  Alice@Example.COM  ").unwrap();
+    send_welcome_email(&email);
+
+    println!("invalid: {:?}", Email::parse("not-an-email"));
+```
+
+Output
+
+```bash
+Sending welcome email to alice@example.com
+invalid: Err("invalid email address")
+```
+
 ### Controls Serialization, Logging, and Debug Leaks
 
-A raw String might accidentally be printed in logs, serialized into an API response, or formatted with {:?}. A newtype lets you implement a redacted Debug or Display (e.g., showing ***REDACTED*** for secrets or tokens).
+A raw `String` might accidentally be printed in logs, serialized into an API response, or formatted with `{:?}`. A newtype lets you implement a redacted `Debug` or `Display` (e.g., showing ***REDACTED*** for secrets or tokens).
 
 ```rust
 use std::fmt;

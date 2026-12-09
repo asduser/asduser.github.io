@@ -164,4 +164,52 @@ fn connect_service(endpoint: &str, secret: &ApiSecret) {
 
 You can distinguish untrusted/raw input from sanitized/verified data at the type level (e.g., RawHtml vs. SanitizedHtml, or UnverifiedToken vs. VerifiedSessionId).
 
-Have fun!
+```rust
+mod trust {
+    #[derive(Debug)]
+    pub struct RawHtml(String);
+
+    #[derive(Debug)]
+    pub struct SanitizedHtml(String);
+
+    impl RawHtml {
+        pub fn new(input: impl Into<String>) -> Self {
+            Self(input.into())
+        }
+
+        pub fn sanitize(self) -> SanitizedHtml {
+            let escaped = self
+                .0
+                .replace('&', "&amp;")
+                .replace('<', "&lt;")
+                .replace('>', "&gt;")
+                .replace('"', "&quot;");
+            SanitizedHtml(escaped)
+        }
+    }
+
+    impl SanitizedHtml {
+        pub fn as_str(&self) -> &str {
+            &self.0
+        }
+    }
+}
+
+use trust::{RawHtml, SanitizedHtml};
+
+fn render_comment(body: &SanitizedHtml) {
+    // Compiler guarantees `body` passed through `sanitize()`.
+    println!("<div class=\"comment\">{}</div>", body.as_str());
+}
+
+fn main() {
+    let untrusted = RawHtml::new(r#"<script>alert("xss")</script> & hi"#);
+    let safe = untrusted.sanitize();
+
+    render_comment(&safe);
+
+    // Compile error: expected `&SanitizedHtml`, found `&RawHtml`
+    // render_comment(&untrusted);
+```
+
+That's it! Have fun!

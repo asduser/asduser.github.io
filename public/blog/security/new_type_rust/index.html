@@ -107,7 +107,7 @@
 		<header class="post__header">
 			<h1 class="post__title">Newtype Pattern in Rust</h1>
 			<div style="text-align: right; margin-top: 20px;">
-				<svg class="meta__icon reading-time__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg>Estimated reading time: 3 minutes
+				<svg class="meta__icon reading-time__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg>Estimated reading time: 4 minutes
 			</div>
 			<p class="post__lead">Make Rust code safer, more expressive and easier to maintain</p>
 			<div class="post__meta meta">
@@ -262,7 +262,52 @@
   <a class="heading-anchor" href="#enforces-taint--trust-boundaries">Enforces Taint / Trust Boundaries</a>
 </h3>
 <p>You can distinguish untrusted/raw input from sanitized/verified data at the type level (e.g., RawHtml vs. SanitizedHtml, or UnverifiedToken vs. VerifiedSessionId).</p>
-<p>Have fun!</p>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-rust" data-lang="rust"><span style="display:flex;"><span><span style="color:#fe8019">mod</span> <span style="color:#b8bb26">trust</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#8ec07c">#[derive(Debug)]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">pub</span> <span style="color:#fe8019">struct</span> RawHtml(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#8ec07c">#[derive(Debug)]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">pub</span> <span style="color:#fe8019">struct</span> SanitizedHtml(<span style="color:#fabd2f">String</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">impl</span> RawHtml {
+</span></span><span style="display:flex;"><span>        <span style="color:#fe8019">pub</span> <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">new</span>(input: impl <span style="color:#fabd2f">Into</span><span style="color:#fe8019">&lt;</span><span style="color:#fabd2f">String</span><span style="color:#fe8019">&gt;</span>) -&gt; Self {
+</span></span><span style="display:flex;"><span>            <span style="color:#fabd2f">Self</span>(input.into())
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#fe8019">pub</span> <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">sanitize</span>(<span style="color:#fabd2f">self</span>) -&gt; SanitizedHtml {
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">let</span> escaped <span style="color:#fe8019">=</span> <span style="color:#fabd2f">self</span>
+</span></span><span style="display:flex;"><span>                .<span style="color:#d3869b">0</span>
+</span></span><span style="display:flex;"><span>                .replace(<span style="color:#b8bb26">&#39;&amp;&#39;</span>, <span style="color:#b8bb26">&#34;&amp;amp;&#34;</span>)
+</span></span><span style="display:flex;"><span>                .replace(<span style="color:#b8bb26">&#39;&lt;&#39;</span>, <span style="color:#b8bb26">&#34;&amp;lt;&#34;</span>)
+</span></span><span style="display:flex;"><span>                .replace(<span style="color:#b8bb26">&#39;&gt;&#39;</span>, <span style="color:#b8bb26">&#34;&amp;gt;&#34;</span>)
+</span></span><span style="display:flex;"><span>                .replace(<span style="color:#b8bb26">&#39;&#34;&#39;</span>, <span style="color:#b8bb26">&#34;&amp;quot;&#34;</span>);
+</span></span><span style="display:flex;"><span>            SanitizedHtml(escaped)
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">impl</span> SanitizedHtml {
+</span></span><span style="display:flex;"><span>        <span style="color:#fe8019">pub</span> <span style="color:#fe8019">fn</span> <span style="color:#fabd2f">as_str</span>(<span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>) -&gt; <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">str</span> {
+</span></span><span style="display:flex;"><span>            <span style="color:#fe8019">&amp;</span><span style="color:#fabd2f">self</span>.<span style="color:#d3869b">0</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">use</span> trust::{RawHtml, SanitizedHtml};
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">render_comment</span>(body: <span style="color:#fe8019">&amp;</span>SanitizedHtml) {
+</span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Compiler guarantees `body` passed through `sanitize()`.
+</span></span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;&lt;div class=</span><span style="color:#b8bb26">\&#34;</span><span style="color:#b8bb26">comment</span><span style="color:#b8bb26">\&#34;</span><span style="color:#b8bb26">&gt;</span><span style="color:#b8bb26">{}</span><span style="color:#b8bb26">&lt;/div&gt;&#34;</span>, body.as_str());
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#fe8019">fn</span> <span style="color:#fabd2f">main</span>() {
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">let</span> untrusted <span style="color:#fe8019">=</span> RawHtml::new(<span style="color:#b8bb26">r</span><span style="color:#b8bb26">#&#34;&lt;script&gt;alert(&#34;xss&#34;)&lt;/script&gt; &amp; hi&#34;#</span>);
+</span></span><span style="display:flex;"><span>    <span style="color:#fe8019">let</span> safe <span style="color:#fe8019">=</span> untrusted.sanitize();
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    render_comment(<span style="color:#fe8019">&amp;</span>safe);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Compile error: expected `&amp;SanitizedHtml`, found `&amp;RawHtml`
+</span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// render_comment(&amp;untrusted);
+</span></span></span></code></pre></div><p>That&rsquo;s it! Have fun!</p>
 		</div>
 		<footer class="post__footer">
 			

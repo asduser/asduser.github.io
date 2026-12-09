@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Fri, 08 May 2026 10:21:44 +0200</lastBuildDate>
+			<lastBuildDate>Sat, 09 May 2026 07:17:20 +0200</lastBuildDate>
 		
 			<atom:link href="http://localhost:1313/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Newtype Pattern in Rust</title>
+				<link>http://localhost:1313/blog/security/new_type_rust/</link>
+				<pubDate>Sat, 09 May 2026 07:17:20 +0200</pubDate>
+				<guid>http://localhost:1313/blog/security/new_type_rust/</guid>
+				<description>&lt;p&gt;Rust&amp;rsquo;s Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.&lt;/p&gt;&#xA;&lt;p&gt;This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Manage PII via Rust, Node.js natively</title>
 				<link>http://localhost:1313/blog/security/pii_native/</link>

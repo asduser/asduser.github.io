@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Pattern on Another Software Developer</title>
+		<link>http://localhost:1313/categories/pattern/</link>
+		<description>Recent content in Pattern on Another Software Developer</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 09 May 2026 07:17:20 +0200</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/categories/pattern/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Newtype Pattern in Rust</title>
+				<link>http://localhost:1313/blog/security/new_type_rust/</link>
+				<pubDate>Sat, 09 May 2026 07:17:20 +0200</pubDate>
+				<guid>http://localhost:1313/blog/security/new_type_rust/</guid>
+				<description>&lt;p&gt;Rust&amp;rsquo;s Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.&lt;/p&gt;&#xA;&lt;p&gt;This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.&lt;/p&gt;&#xA;&lt;p&gt;By giving familiar types a new identity, Newtype makes Rust code safer, more expressive, and easier to maintain.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

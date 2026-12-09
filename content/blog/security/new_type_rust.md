@@ -131,6 +131,7 @@ fn main() {
     send_welcome_email(&email);
 
     println!("invalid: {:?}", Email::parse("not-an-email"));
+}
 ```
 
 Output:

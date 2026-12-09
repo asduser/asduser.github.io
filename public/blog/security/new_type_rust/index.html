@@ -3,11 +3,11 @@
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Newtype Pattern in Rust - Another Software Developer</title>
-<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script><meta name="description" content="How to manage sensitive data natively by using Rust, Node.js">
+<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script><meta name="description" content="Make Rust code safer, more expressive and easier to maintain">
     <meta property="og:url" content="http://localhost:1313/blog/security/new_type_rust/">
 	<meta property="og:site_name" content="Another Software Developer">
 	<meta property="og:title" content="Newtype Pattern in Rust">
-	<meta property="og:description" content="How to manage sensitive data natively by using Rust, Node.js">
+	<meta property="og:description" content="Make Rust code safer, more expressive and easier to maintain">
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="blog">
@@ -21,7 +21,7 @@
     
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Newtype Pattern in Rust">
-	<meta name="twitter:description" content="How to manage sensitive data natively by using Rust, Node.js">
+	<meta name="twitter:description" content="Make Rust code safer, more expressive and easier to maintain">
 
 
 <link rel="shortcut icon" href="/favicon.ico">
@@ -109,7 +109,7 @@
 			<div style="text-align: right; margin-top: 20px;">
 				<svg class="meta__icon reading-time__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg>Estimated reading time: 3 minutes
 			</div>
-			<p class="post__lead">How to manage sensitive data natively by using Rust, Node.js</p>
+			<p class="post__lead">Make Rust code safer, more expressive and easier to maintain</p>
 			<div class="post__meta meta">
 <div class="meta__item-datetime meta__item">
 	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2026-05-09T07:17:20&#43;02:00">May 09, 2026</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/practice/" rel="category">Practice</a>, <a class="meta__link" href="/categories/security/" rel="category">Security</a>, <a class="meta__link" href="/categories/pattern/" rel="category">Pattern</a>
@@ -137,7 +137,6 @@
 </div><div class="content post__content clearfix">
 			<p>Rust&rsquo;s Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.</p>
 <p>This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.</p>
-<p>By giving familiar types a new identity, Newtype makes Rust code safer, more expressive, and easier to maintain.</p>
 <p>Here are the cases where usage of a Newtype Pattern is the best choise.</p>
 <h3 id="prevents-argument-swapping--confused-deputy-bugs">
   <a class="heading-anchor" href="#prevents-argument-swapping--confused-deputy-bugs">Prevents Argument Swapping / Confused Deputy Bugs</a>
@@ -197,7 +196,7 @@
 </span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// Compile errors if swapped or passed a raw String:
 </span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// User { password_hash: PlaintextPassword(&#34;raw&#34;.into()) }; // expected PasswordHash
 </span></span></span><span style="display:flex;"><span>    <span style="color:#928374;font-style:italic">// login(&amp;user, &amp;user.password_hash);                       // expected &amp;PlaintextPassword
-</span></span></span></code></pre></div><p>Output</p>
+</span></span></span></code></pre></div><p>Output:</p>
 <div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>valid: <span style="color:#fabd2f">true</span>
 </span></span><span style="display:flex;"><span>valid: <span style="color:#fabd2f">false</span>
 </span></span></code></pre></div><h3 id="centralizes-validation--sanitization">
@@ -238,7 +237,7 @@
 </span></span><span style="display:flex;"><span>    send_welcome_email(<span style="color:#fe8019">&amp;</span>email);
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>    <span style="color:#fabd2f">println!</span>(<span style="color:#b8bb26">&#34;invalid: </span><span style="color:#b8bb26">{:?}</span><span style="color:#b8bb26">&#34;</span>, Email::parse(<span style="color:#b8bb26">&#34;not-an-email&#34;</span>));
-</span></span></code></pre></div><p>Output</p>
+</span></span></code></pre></div><p>Output:</p>
 <div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Sending welcome email to alice@example.com
 </span></span><span style="display:flex;"><span>invalid: Err<span style="color:#fe8019">(</span><span style="color:#b8bb26">&#34;invalid email address&#34;</span><span style="color:#fe8019">)</span>
 </span></span></code></pre></div><h3 id="controls-serialization-logging-and-debug-leaks">

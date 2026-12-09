@@ -1,8 +1,8 @@
 ---
 date: 2026-05-09T07:17:20+02:00
 title: 'Newtype Pattern in Rust'
-description: "How to manage sensitive data natively by using Rust, Node.js"
-lead: "How to manage sensitive data natively by using Rust, Node.js"
+description: "Make Rust code safer, more expressive and easier to maintain"
+lead: "Make Rust code safer, more expressive and easier to maintain"
 authorbox: true
 sidebar: false
 pager: true
@@ -15,8 +15,6 @@ aliases: ["/post/security/new_type_rust/"]
 Rust's Newtype pattern introduces a fresh type by wrapping an existing one inside a tuple struct, creating a clear distinction without changing its underlying representation.
 
 This technique strengthens compile-time guarantees, prevents unintended value substitutions, and provides a dedicated place to implement domain-specific behavior.
-
-By giving familiar types a new identity, Newtype makes Rust code safer, more expressive, and easier to maintain.
 
 <!--more-->
 
@@ -86,7 +84,7 @@ fn main() {
     // login(&user, &user.password_hash);                       // expected &PlaintextPassword
 ```
 
-Output
+Output:
 
 ```bash
 valid: true
@@ -134,7 +132,7 @@ fn main() {
     println!("invalid: {:?}", Email::parse("not-an-email"));
 ```
 
-Output
+Output:
 
 ```bash
 Sending welcome email to alice@example.com

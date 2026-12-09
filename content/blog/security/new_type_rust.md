@@ -7,7 +7,7 @@ authorbox: true
 sidebar: false
 pager: true
 weight: 2
-tags: [pii, security, rust, pattern]
+tags: [security, rust, pattern]
 categories: ["practice", "security", "pattern"]
 aliases: ["/post/security/new_type_rust/"]
 ---

@@ -210,6 +210,7 @@ fn main() {
 
     // Compile error: expected `&SanitizedHtml`, found `&RawHtml`
     // render_comment(&untrusted);
+}
 ```
 
 That's it! Have fun!

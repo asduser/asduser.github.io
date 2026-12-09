@@ -82,6 +82,7 @@ fn main() {
     // Compile errors if swapped or passed a raw String:
     // User { password_hash: PlaintextPassword("raw".into()) }; // expected PasswordHash
     // login(&user, &user.password_hash);                       // expected &PlaintextPassword
+}
 ```
 
 Output:

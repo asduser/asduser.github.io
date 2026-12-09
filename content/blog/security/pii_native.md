@@ -1,5 +1,5 @@
 ---
-date: 2026-11-08T10:21:44+02:00
+date: 2026-05-08T10:21:44+02:00
 title: 'Manage PII via Rust, Node.js natively'
 description: "How to manage sensitive data natively by using Rust, Node.js"
 lead: "How to manage sensitive data natively by using Rust, Node.js"

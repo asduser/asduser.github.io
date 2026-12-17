@@ -12,24 +12,34 @@ I’m a certified software engineer and in software development passionate about
 
 I believe that truly useful and high-performance software may be created only due to deep understanding the main problem.
 
-### # Microsoft Certifications
-
-Title | MCPS: Microsoft Certified Professional
------------- | -------------
-Issuer | Microsoft
-Date | May 2015
-Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a>
+### # CyberSecurity Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
-    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
-      <img src="img/microsoft_mcps.png" alt="Logo" style="height: auto; display: block;" />
+    <div style="display: table-cell; vertical-align: middle; width: 170px; padding: 12px 12px 20px 20px; border: none;">
+      <img src="img/microsoft_mcps.png" alt="Logo" style="display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>Certified Cybersecurity Foundations (CORE)</strong><br /><br />
+      <u>Issuer</u>: Hackviser<br />
+      <u>Date</u>: Dec 2026<br />
+      <u>Link</u>: <a href="https://storage.hackviser.com/file/hackviser-prod/certificates/5b875d960dec44149bf65ef7b18fe1fa.webp" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
+
+### # Microsoft Certifications
+
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; width: 170px; padding: 12px 12px 20px 20px; border: none;">
+      <img src="img/microsoft_mcps.png" alt="Logo" style="display: block;" />
     </div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
       <strong>MCPS: Microsoft Certified Professional</strong><br /><br />
       <u>Issuer</u>: Microsoft<br />
       <u>Date</u>: May 2015<br />
-      <u>Link</u>: <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a><br />
+      <u>Link</u>: <a href="https://www.credly.com/badges/4c713290-df68-40dc-b613-777715732a72" target="_blank">Open</a><br />
     </div>
   </div>
 </div>

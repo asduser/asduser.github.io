@@ -32,5 +32,7 @@ Title | M101JS: MongoDB for Node.js Developers
 -- | ------------ | -------------
 Issuer | MongoDB, Inc.
 Date | Oct 2016
-Link | <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a>
+Link | <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div>
+
+<!-- Link | <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a> -->
 

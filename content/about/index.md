@@ -30,23 +30,16 @@ Link | <div align="center"><img src="img/mdb_developer.png" width="200" /></div>
 
 <!-- Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a> -->
 
-<div style="display: table; width: 100%; border-collapse: collapse;">
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Title</div>
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">M101JS: MongoDB for Node.js Developers</div>
-  </div>
-  <div style="display: table-row;">
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Issuer</div>
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">MongoDB, Inc.</div>
-  </div>
-  <div style="display: table-row;">
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Date</div>
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">Oct 2016</div>
-  </div>
-  <div style="display: table-row;">
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Link</div>
-    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">
-      <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div>
+    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
+      <img src="img/mdb_developer_a.png" alt="Logo" style="height: auto; display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>M101JS: MongoDB for Node.js Developers</strong><br /><br />
+      <u>Issuer</u>: MongoDB, Inc.<br />
+      <u>Issuer</u>: MongoDB, Inc.<br />
+      <u>Link</u>: <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a><br />
     </div>
   </div>
 </div>

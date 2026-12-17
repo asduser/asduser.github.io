@@ -3,7 +3,7 @@ title: "About Page"
 sidebar: true
 weight: 1
 pager: false
-toc: true
+toc: false
 ---
 
 Hello there :wave:,

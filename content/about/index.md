@@ -22,11 +22,19 @@ Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?tr
 
 ### # Database Certifications
 
-Title | M101P: MongoDB for Developers
------------- | -------------
-Issuer | MongoDB, Inc.
-Date | Sep 2016
-Link | <div align="center"><img src="img/mdb_developer.png" width="200" /></div>
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
+      <img src="img/mdb_developer.png" alt="Logo" style="height: auto; display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>M101P: MongoDB for Developers</strong><br /><br />
+      <u>Issuer</u>: MongoDB, Inc.<br />
+      <u>Date</u>: Oct 2016<br />
+      <u>Link</u>: <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
 
 <!-- Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a> -->
 
@@ -38,7 +46,7 @@ Link | <div align="center"><img src="img/mdb_developer.png" width="200" /></div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
       <strong>M101JS: MongoDB for Node.js Developers</strong><br /><br />
       <u>Issuer</u>: MongoDB, Inc.<br />
-      <u>Issuer</u>: MongoDB, Inc.<br />
+      <u>Date</u>: Oct 2016<br />
       <u>Link</u>: <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a><br />
     </div>
   </div>

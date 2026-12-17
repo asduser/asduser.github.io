@@ -23,7 +23,7 @@ Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?tr
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
     <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
-      <img src="img/mdb_developer.png" alt="Logo" style="height: auto; display: block;" />
+      <img src="img/microsoft_mcps.png" alt="Logo" style="height: auto; display: block;" />
     </div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
       <strong>MCPS: Microsoft Certified Professional</strong><br /><br />

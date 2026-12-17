@@ -12,7 +12,7 @@ I’m a certified software engineer and in software development passionate about
 
 I believe that truly useful and high-performance software may be created only due to deep understanding the main problem.
 
-### Microsoft Certifications 🏆
+### 👉 Microsoft Certifications
 
 Title | MCPS: Microsoft Certified Professional
 ------------ | -------------
@@ -20,7 +20,7 @@ Issuer | Microsoft
 Date | May 2015
 Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a>
 
-### Database Certifications 🏆
+### 👉 Database Certifications
 
 Title | M101P: MongoDB for Developers
 ------------ | -------------

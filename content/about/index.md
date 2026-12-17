@@ -20,6 +20,20 @@ Issuer | Microsoft
 Date | May 2015
 Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a>
 
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
+      <img src="img/mdb_developer.png" alt="Logo" style="height: auto; display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>MCPS: Microsoft Certified Professional</strong><br /><br />
+      <u>Issuer</u>: Microsoft<br />
+      <u>Date</u>: May 2015<br />
+      <u>Link</u>: <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
+
 ### # Database Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
@@ -51,12 +65,6 @@ Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?tr
     </div>
   </div>
 </div>
-
-<!-- Title | M101JS: MongoDB for Node.js Developers
------------- | -------------
-Issuer | MongoDB, Inc.
-Date | Oct 2016
-Link | <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div> -->
 
 <!-- Link | <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a> -->
 

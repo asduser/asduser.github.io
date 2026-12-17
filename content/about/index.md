@@ -3,7 +3,7 @@ title: "About Page"
 sidebar: true
 weight: 1
 pager: false
-toc: false
+toc: true
 ---
 
 Hello there :wave:,
@@ -20,8 +20,9 @@ Issuer | Microsoft
 Date | May 2015
 Link | <a href="http://www.mycertprofile.com/Profile/4148315633/12/1519/share?trk=public_profile_certification-title" target="_blank">Open</a>
 
-Title | M101P: MongoDB for Developers
+Details | M101P: MongoDB for Developers
 ------------ | -------------
+<b>aa</b> |
 Issuer | MongoDB, Inc.
 Date | Sep 2016
 Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a>

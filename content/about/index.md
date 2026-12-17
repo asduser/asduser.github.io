@@ -26,13 +26,36 @@ Title | M101P: MongoDB for Developers
 ------------ | -------------
 Issuer | MongoDB, Inc.
 Date | Sep 2016
-Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a>
+Link | <div align="center"><img src="img/mdb_developer.png" width="200" /></div>
 
-Title | M101JS: MongoDB for Node.js Developers
--- | ------------ | -------------
+<!-- Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a> -->
+
+<div style="display: table; width: 100%; border-collapse: collapse;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Title</div>
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">M101JS: MongoDB for Node.js Developers</div>
+  </div>
+  <div style="display: table-row;">
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Issuer</div>
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">MongoDB, Inc.</div>
+  </div>
+  <div style="display: table-row;">
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Date</div>
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">Oct 2016</div>
+  </div>
+  <div style="display: table-row;">
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px; font-weight: bold;">Link</div>
+    <div style="display: table-cell; border: 1px solid #ccc; padding: 8px;">
+      <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- Title | M101JS: MongoDB for Node.js Developers
+------------ | -------------
 Issuer | MongoDB, Inc.
 Date | Oct 2016
-Link | <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div>
+Link | <div align="center"><img src="img/mdb_developer_a.png" width="200" /></div> -->
 
 <!-- Link | <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a> -->
 

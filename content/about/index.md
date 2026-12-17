@@ -12,7 +12,7 @@ I’m a certified software engineer and in software development passionate about
 
 I believe that truly useful and high-performance software may be created only due to deep understanding the main problem.
 
-### - Microsoft Certifications -
+### # Microsoft Certifications
 
 Title | MCPS: Microsoft Certified Professional
 ------------ | -------------

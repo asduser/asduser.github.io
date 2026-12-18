@@ -44,6 +44,8 @@ I believe that truly useful and high-performance software may be created only du
   </div>
 </div>
 
+<br /> <hr />
+
 ### # Database Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">

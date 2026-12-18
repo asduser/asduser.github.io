@@ -48,7 +48,7 @@ I believe that truly useful and high-performance software may be created only du
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
-    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
+    <div style="display: table-cell; vertical-align: middle; width: 25%; padding: 12px; border: none;">
       <img src="img/mdb_developer.png" alt="Logo" style="height: auto; display: block;" />
     </div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
@@ -64,7 +64,7 @@ I believe that truly useful and high-performance software may be created only du
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
-    <div style="display: table-cell; vertical-align: middle; width: 200px; padding: 12px; border: none;">
+    <div style="display: table-cell; vertical-align: middle; width: 25%; padding: 12px; border: none;">
       <img src="img/mdb_developer_a.png" alt="Logo" style="height: auto; display: block;" />
     </div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">

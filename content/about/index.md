@@ -12,6 +12,8 @@ I’m a certified software engineer and in software development passionate about
 
 I believe that truly useful and high-performance software may be created only due to deep understanding the main problem.
 
+<hr />
+
 ### # CyberSecurity Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
@@ -27,6 +29,8 @@ I believe that truly useful and high-performance software may be created only du
     </div>
   </div>
 </div>
+
+<br /> <hr />
 
 ### # Microsoft Certifications
 

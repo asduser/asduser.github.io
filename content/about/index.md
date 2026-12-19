@@ -32,6 +32,10 @@ I believe that truly useful and high-performance software may be created only du
 
 <br /> <hr />
 
+### # Linux Foundation Certifications
+
+<br /> <hr />
+
 ### # Microsoft Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">

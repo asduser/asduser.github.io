@@ -97,3 +97,5 @@ I believe that truly useful and high-performance software may be created only du
     </div>
   </div>
 </div>
+
+<br /> <hr />

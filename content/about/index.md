@@ -82,5 +82,3 @@ I believe that truly useful and high-performance software may be created only du
   </div>
 </div>
 
-<!-- Link | <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a> -->
-

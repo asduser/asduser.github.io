@@ -66,8 +66,6 @@ I believe that truly useful and high-performance software may be created only du
   </div>
 </div>
 
-<!-- Link | <a href="http://university.mongodb.com/course_completion/7236862c3dd64846a5f624e2a8c579d3?trk=public_profile_certification-title" target="_blank">Open</a> -->
-
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
     <div style="display: table-cell; vertical-align: middle; width: 25%; padding: 12px; border: none;">

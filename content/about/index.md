@@ -50,6 +50,24 @@ I believe that truly useful and high-performance software may be created only du
 
 <br /> <hr />
 
+### # Linux Foundation Certifications
+
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; border: none; width: 25%;" align="center">
+      <img src="img/the_linux_foundation.jpeg" alt="Logo" style="display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>Programming in Rust LFEL1002</strong><br /><br />
+      <u>Issuer</u>: Linux Foundation<br />
+      <u>Date</u>: Dec 2026<br />
+      <u>Link</u>: <a href="files/Rust_LFEL1002.pdf" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
+
+<br /> <hr />
+
 ### # Database Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
@@ -76,24 +94,6 @@ I believe that truly useful and high-performance software may be created only du
       <u>Issuer</u>: MongoDB, Inc.<br />
       <u>Date</u>: Oct 2016<br />
       <u>Link</u>: <a href="http://university.mongodb.com/course_completion/36fce9bfdcad4464a834acb595fcf28a?trk=public_profile_certification-title" target="_blank">Open</a><br />
-    </div>
-  </div>
-</div>
-
-<br /> <hr />
-
-### # Linux Foundation Certifications
-
-<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
-  <div style="display: table-row;">
-    <div style="display: table-cell; vertical-align: middle; border: none; width: 25%;" align="center">
-      <img src="img/the_linux_foundation.jpeg" alt="Logo" style="display: block;" />
-    </div>
-    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
-      <strong>Programming in Rust LFEL1002</strong><br /><br />
-      <u>Issuer</u>: Linux Foundation<br />
-      <u>Date</u>: Dec 2026<br />
-      <u>Link</u>: <a href="files/Rust_LFEL1002.pdf" target="_blank">Open</a><br />
     </div>
   </div>
 </div>

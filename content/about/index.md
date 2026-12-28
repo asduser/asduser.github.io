@@ -34,6 +34,20 @@ I believe that truly useful and high-performance software may be created only du
 
 ### # Artificial Intelligence Certifications
 
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; border: none; width: 25%;" align="center">
+      <img src="img/hackviser.jpeg" alt="Logo" style="display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>Data Pipelines with Rust (RAG)</strong><br /><br />
+      <u>Issuer</u>: Pragmatic AI Labs<br />
+      <u>Date</u>: Dec 2026<br />
+      <u>Link</u>: <a href="https://storage.hackviser.com/file/hackviser-prod/certificates/5b875d960dec44149bf65ef7b18fe1fa.webp" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
+
 <br /> <hr />
 
 ### # Microsoft Certifications

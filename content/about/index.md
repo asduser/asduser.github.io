@@ -43,7 +43,7 @@ I believe that truly useful and high-performance software may be created only du
       <strong>Data Pipelines with Rust (RAG)</strong><br /><br />
       <u>Issuer</u>: Pragmatic AI Labs<br />
       <u>Date</u>: Dec 2026<br />
-      <u>Link</u>: <a href="https://storage.hackviser.com/file/hackviser-prod/certificates/5b875d960dec44149bf65ef7b18fe1fa.webp" target="_blank">Open</a><br />
+      <u>Link</u>: <a href="data_pipelines_in_rust_cert.pdf" target="_blank">Open</a><br />
     </div>
   </div>
 </div>

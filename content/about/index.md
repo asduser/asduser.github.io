@@ -37,7 +37,7 @@ I believe that truly useful and high-performance software may be created only du
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">
   <div style="display: table-row;">
     <div style="display: table-cell; vertical-align: middle; border: none; width: 25%;" align="center">
-      <img src="img/hackviser.jpeg" alt="Logo" style="display: block;" />
+      <img src="img/pragmatic_ai_logo.png" alt="Logo" style="display: block;" />
     </div>
     <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
       <strong>Data Pipelines with Rust (RAG)</strong><br /><br />

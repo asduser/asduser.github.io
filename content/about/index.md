@@ -43,7 +43,7 @@ I believe that truly useful and high-performance software may be created only du
       <strong>Data Pipelines with Rust (RAG)</strong><br /><br />
       <u>Issuer</u>: Pragmatic AI Labs<br />
       <u>Date</u>: Dec 2026<br />
-      <u>Link</u>: <a href="files/data_pipelines_in_rust_cert.pdf" target="_blank">Open</a><br />
+      <u>Link</u>: <a href="cert/data_pipelines_in_rust_cert.pdf" target="_blank">Open</a><br />
     </div>
   </div>
 </div>
@@ -79,7 +79,7 @@ I believe that truly useful and high-performance software may be created only du
       <strong>Programming in Rust LFEL1002</strong><br /><br />
       <u>Issuer</u>: Linux Foundation<br />
       <u>Date</u>: Dec 2026<br />
-      <u>Link</u>: <a href="files/Rust_LFEL1002.pdf" target="_blank">Open</a><br />
+      <u>Link</u>: <a href="cert/Rust_LFEL1002.pdf" target="_blank">Open</a><br />
     </div>
   </div>
 </div>

@@ -50,6 +50,24 @@ I believe that truly useful and high-performance software may be created only du
 
 <br /> <hr />
 
+### # Google Certifications
+
+<div style="display: table; width: 100%; border-collapse: collapse; border: none;">
+  <div style="display: table-row;">
+    <div style="display: table-cell; vertical-align: middle; border: none; width: 25%;" align="center">
+      <img src="img/google_logo.png" alt="Logo" style="display: block;" />
+    </div>
+    <div style="display: table-cell; vertical-align: middle; padding: 12px; border: none;">
+      <strong>Google AI Essentials</strong><br /><br />
+      <u>Issuer</u>: Google<br />
+      <u>Date</u>: Dec 2026<br />
+      <u>Link</u>: <a href="cert/google_ai_essentials_cert.pdf" target="_blank">Open</a><br />
+    </div>
+  </div>
+</div>
+
+<br /> <hr />
+
 ### # Microsoft Certifications
 
 <div style="display: table; width: 100%; border-collapse: collapse; border: none;">

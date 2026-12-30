@@ -38,7 +38,7 @@ To start with you need to install and configure a server-side environment in acc
 
 The next step - necessary to determine the client technology to work with XMPP protocol. [See here](https://xmpp.org/software/clients.html) 
 
-You may create a any number of chatrooms, use a private\public conference, broadcast a specific events, accept notifications, transfer images, send smiles etc. It is only a small list of actual XMPP posibilities with whom I've dealt.
+You may create a any number of chatrooms, use a private\public conference, broadcast a specific events, accept notifications, transfer images, send smiles etc. It is only a small list of actual XMPP possibilities with whom I've dealt.
 
 I was pleasantly surprised acknowledging an ability to work with offline messaging. You may specify a delay counter when your stanza should be delivered to your collocutor.
 

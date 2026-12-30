@@ -22,7 +22,7 @@ A lot of helpful services, technologies and tools were designed by XMPP standard
 
 I've started use XMPP 2 weeks ago and I absolutely had no idea how it works before. So, my first impression - it is a huge and tremendous technology, which truly can solve a wide range of messaging issues.
 
-To start using XMPP over HTTP you should communicate to [BOSH](https://xmpp.org/about/technology-overview.html#bosh) - a specific over synchronous HTPP stream.
+To start using XMPP over HTTP you should communicate to [BOSH](https://xmpp.org/about/technology-overview.html#bosh) - a specific over synchronous HTTP stream.
 
 Before we start talking about practical experience I'd like to share with you useful links from official sites:
 

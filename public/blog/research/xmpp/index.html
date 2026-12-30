@@ -143,7 +143,7 @@
   <a class="heading-anchor" href="#overview">Overview</a>
 </h2>
 <p>I&rsquo;ve started use XMPP 2 weeks ago and I absolutely had no idea how it works before. So, my first impression - it is a huge and tremendous technology, which truly can solve a wide range of messaging issues.</p>
-<p>To start using XMPP over HTTP you should communicate to <a href="https://xmpp.org/about/technology-overview.html#bosh">BOSH</a> - a specific over synchronous HTPP stream.</p>
+<p>To start using XMPP over HTTP you should communicate to <a href="https://xmpp.org/about/technology-overview.html#bosh">BOSH</a> - a specific over synchronous HTTP stream.</p>
 <p>Before we start talking about practical experience I&rsquo;d like to share with you useful links from official sites:</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/XMPP#Strengths">XMPP strengths</a></li>
@@ -166,22 +166,22 @@
   <a class="heading-anchor" href="#example">Example</a>
 </h3>
 <p>Assume, client sends request to server:</p>
-<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#fb4934">&lt;iq</span> <span style="color:#b8bb26;font-weight:bold">from=</span><span style="color:#b8bb26">&#39;hag66@shakespeare.lit/pda&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">id=</span><span style="color:#b8bb26">&#39;h7ns81g&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">to=</span><span style="color:#b8bb26">&#39;shakespeare.lit&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">type=</span><span style="color:#b8bb26">&#39;get&#39;</span><span style="color:#fb4934">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#fb4934">&lt;query</span> <span style="color:#b8bb26;font-weight:bold">xmlns=</span><span style="color:#b8bb26">&#39;http://jabber.org/protocol/disco#items&#39;</span><span style="color:#fb4934">/&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#fb4934">&lt;/iq&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span><span style="color:#fb4934">&lt;iq</span> <span style="color:#b8bb26;font-weight:bold">from=</span><span style="color:#b8bb26">&#39;hag66@shakespeare.lit/pda&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">id=</span><span style="color:#b8bb26">&#39;h7ns81g&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">to=</span><span style="color:#b8bb26">&#39;shakespeare.lit&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">type=</span><span style="color:#b8bb26">&#39;get&#39;</span><span style="color:#fb4934">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#fb4934">&lt;query</span> <span style="color:#b8bb26;font-weight:bold">xmlns=</span><span style="color:#b8bb26">&#39;http://jabber.org/protocol/disco#items&#39;</span><span style="color:#fb4934">/&gt;</span>
+</span></span><span style="display:flex"><span><span style="color:#fb4934">&lt;/iq&gt;</span>
 </span></span></code></pre></div><p>And immediately will be informed by appropriate response:</p>
-<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#fb4934">&lt;iq</span> <span style="color:#b8bb26;font-weight:bold">from=</span><span style="color:#b8bb26">&#39;shakespeare.lit&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">id=</span><span style="color:#b8bb26">&#39;h7ns81g&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">to=</span><span style="color:#b8bb26">&#39;hag66@shakespeare.lit/pda&#39;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#b8bb26;font-weight:bold">type=</span><span style="color:#b8bb26">&#39;result&#39;</span><span style="color:#fb4934">&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#fb4934">&lt;query</span> <span style="color:#b8bb26;font-weight:bold">xmlns=</span><span style="color:#b8bb26">&#39;http://jabber.org/protocol/disco#items&#39;</span><span style="color:#fb4934">&gt;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#fb4934">&lt;item</span> <span style="color:#b8bb26;font-weight:bold">jid=</span><span style="color:#b8bb26">&#39;chat.shakespeare.lit&#39;</span>
-</span></span><span style="display:flex;"><span>          <span style="color:#b8bb26;font-weight:bold">name=</span><span style="color:#b8bb26">&#39;Chatroom Service&#39;</span><span style="color:#fb4934">/&gt;</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#fb4934">&lt;/query&gt;</span>
-</span></span><span style="display:flex;"><span><span style="color:#fb4934">&lt;/iq&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#ebdbb2;background-color:#282828;tab-size:4;-webkit-text-size-adjust:none"><code class="language-xml" data-lang="xml"><span style="display:flex"><span><span style="color:#fb4934">&lt;iq</span> <span style="color:#b8bb26;font-weight:bold">from=</span><span style="color:#b8bb26">&#39;shakespeare.lit&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">id=</span><span style="color:#b8bb26">&#39;h7ns81g&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">to=</span><span style="color:#b8bb26">&#39;hag66@shakespeare.lit/pda&#39;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#b8bb26;font-weight:bold">type=</span><span style="color:#b8bb26">&#39;result&#39;</span><span style="color:#fb4934">&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#fb4934">&lt;query</span> <span style="color:#b8bb26;font-weight:bold">xmlns=</span><span style="color:#b8bb26">&#39;http://jabber.org/protocol/disco#items&#39;</span><span style="color:#fb4934">&gt;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#fb4934">&lt;item</span> <span style="color:#b8bb26;font-weight:bold">jid=</span><span style="color:#b8bb26">&#39;chat.shakespeare.lit&#39;</span>
+</span></span><span style="display:flex"><span>          <span style="color:#b8bb26;font-weight:bold">name=</span><span style="color:#b8bb26">&#39;Chatroom Service&#39;</span><span style="color:#fb4934">/&gt;</span>
+</span></span><span style="display:flex"><span>  <span style="color:#fb4934">&lt;/query&gt;</span>
+</span></span><span style="display:flex"><span><span style="color:#fb4934">&lt;/iq&gt;</span>
 </span></span></code></pre></div><p>There are a lot of libraries to build a proper messages - you should just specify a list of arguments &amp; values.</p>
 <p>One of the most popular JS libraries to work with XMPP are:</p>
 <ul>
